@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brojesh ♡ Meghomala</title>
+<style>
+:root{--pink:#ff6f9f;--deep:#a52e62;--cream:#fff8f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#642b45;background:linear-gradient(135deg,#fff0f5,#fffaf1 55%,#ffe4ed);overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;color:#ff78a5;opacity:.55;animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1}
+section{min-height:100vh;padding:72px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero{background:radial-gradient(ellipse at center,#fff 0,#ffe5ef 65%,transparent 100%)}
+.kicker{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#bd527b}
+h1{font-size:clamp(42px,9vw,82px);line-height:1.05;margin:18px 0;color:#a52e62}
+h2{font-size:clamp(30px,6vw,48px);color:#a52e62;margin:0 0 16px}
+p{font-size:18px;line-height:1.7;max-width:650px}
+.names{font-style:italic;color:#d84f83}
+button,.btn{border:0;border-radius:40px;padding:15px 28px;background:linear-gradient(90deg,#ff6f9f,#d84f83);color:white;font-size:16px;cursor:pointer;box-shadow:0 9px 25px #d84f833d;text-decoration:none;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-3px)}
+.pulse{font-size:48px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(900px,100%);margin-top:28px}
+.photo{background:white;padding:10px 10px 35px;border-radius:9px;box-shadow:0 12px 35px #8b365126;transform:rotate(var(--r));transition:.3s}
+.photo:hover{transform:rotate(0) scale(1.035)}
+.photo img{width:100%;height:clamp(180px,30vw,330px);object-fit:cover;border-radius:5px}
+.caption{font-style:italic;margin-top:12px;color:#a52e62}
+.tree{font-size:clamp(100px,24vw,210px);filter:drop-shadow(0 12px 18px #d84f8350);animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg) scale(1.04)}}
+.note{background:#fff;border:1px solid #ffd0df;border-radius:22px;padding:30px;max-width:700px;box-shadow:0 15px 45px #a52e6217}
+footer{padding:30px;text-align:center;color:#a45a78}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}.photo img{height:310px}section{padding:60px 17px}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<main>
+<section class="hero" id="home">
+  <div class="kicker">A little world made just for you</div>
+  <div class="pulse">♡</div>
+  <h1>Brojesh <span class="names"> &amp; </span> Meghomala</h1>
+  <p>Some people make ordinary moments feel magical. This little page is a collection of our moments, made with love.</p>
+  <button onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Open your surprise ♡</button>
+</section>
+<section id="memories">
+  <div class="kicker">Our little memories</div>
+  <h2>Four moments, one story</h2>
+  <p>Every picture holds a memory. And every memory reminds me how special you are.</p>
+  <div class="gallery">
+    <div class="photo" style="--r:-2deg"><img src="images/photo1.png" alt="Our first memory"><div class="caption">A beautiful moment ♡</div></div>
+    <div class="photo" style="--r:2deg"><img src="images/photo2.jpg" alt="A photo together"><div class="caption">My favourite smile</div></div>
+    <div class="photo" style="--r:1deg"><img src="images/photo3.jpg" alt="A memory together"><div class="caption">Together is a lovely place</div></div>
+    <div class="photo" style="--r:-2deg"><img src="images/photo4.png" alt="A special photo"><div class="caption">Our own little fairytale</div></div>
+  </div>
+</section>
+<section>
+  <div class="kicker">A tiny garden of love</div>
+  <h2>May our story keep blooming</h2>
+  <div class="tree">🌳💗</div>
+  <p>Like a tree growing stronger with every season, may our bond grow with every passing day.</p>
+  <div style="font-size:42px;letter-spacing:12px">🌸 🌷 🌹</div>
+</section>
+<section>
+  <div class="kicker">A note from Brojesh</div>
+  <h2>For Meghomala ♡</h2>
+  <div class="note">
+    <p>Dear Meghomala,</p>
+    <p>I made this little corner of the internet to keep a few of our favourite moments together. These four pictures are only a small part of our story, but each one means something special.</p>
+    <p>Thank you for being part of my world. Here's to more smiles, more memories, and many more beautiful moments together.</p>
+    <p class="names">With love,<br>Brojesh ♡</p>
+  </div>
+  <p style="margin-top:28px">You are my favourite notification. ♡</p>
+  <a class="btn" href="#home">Back to the beginning ↑</a>
+</section>
+</main>
+<footer>Made with ♡ by Brojesh, for Meghomala</footer>
+<script>
+const layer=document.getElementById('hearts');
+for(let i=0;i<24;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.animationDuration=(7+Math.random()*9)+'s';h.style.animationDelay=(-Math.random()*14)+'s';h.style.fontSize=(12+Math.random()*22)+'px';layer.appendChild(h)}
+</script>
+</body>
+</html>
